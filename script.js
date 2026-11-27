@@ -1,37 +1,89 @@
-const objetos = [
+let objetos = [
     { nome: "Garrafa azul", local: "Laboratório 2", categoria: "Acessórios", data: "2026-11-25", descricao: "Tem um adesivo na tampa." },
     { nome: "Estojo preto", local: "Biblioteca", categoria: "Material escolar", data: "2026-11-26", descricao: "Fecho vermelho." }
 ];
 
 function mostrarObjetos() {
-    
+
     const listaObjetosHtml = document.getElementById("lista-objetos");
-    
+
     listaObjetosHtml.innerHTML = "";
 
-    for(var objeto of objetos) { 
+    for (var objeto of objetos) {
+        const dataFormatada = objeto.data.split("-").reverse().join("/");
 
         listaObjetosHtml.innerHTML += `
             <li>
                 <span class="categoria">${objeto.categoria}</span>
                 <h3>${objeto.nome}</h3>
-                <p class="detalhes">${objeto.local} - ${objeto.data}</p>
+                <p class="detalhes">${objeto.local} - ${dataFormatada}</p>
                 ${objeto.descricao}
+                <button onclick="deletar('${objeto.nome}')">Deletar</button>
+                <button onclick="atualizar('${objeto.nome}')">Atualizar</button>
             </li>
         `
     }
-    // TODO: encontre a lista pelo ID "lista-objetos" e limpe seu conteúdo.
-    // Percorra o array objetos e crie um <li> para cada objeto.
-    // Em cada cartão, mostre a categoria em um <span class="categoria"> e o nome em um <h3>.
-    // Use um <p class="detalhes"> para local e data, e um <p> para a descrição quando preenchida.
-    // Adicione cada <li> à lista.
+}
+
+function deletar(nome) {
+    var querDeletar = confirm("DESEJA APAGAR O OBJETO " + nome);
+
+    if (querDeletar === false) {
+        return;
+    }
+
+    objetos = objetos.filter((item) => item.nome !== nome);
+
+    mostrarObjetos();
+}
+
+function atualizar(nome) {
+    var i = objetos.findIndex(item => item.nome === nome);
+    document.getElementById("nome").value = objetos[i].nome
+    document.getElementById("local").value = objetos[i].local
+    document.getElementById("categoria").value = objetos[i].categoria
+    document.getElementById("descricao").value = objetos[i].descricao
+    document.getElementById("data").value = objetos[i].data
+
 }
 
 function cadastrarObjeto() {
-    // TODO: leia os valores dos campos "nome", "local", "categoria", "data" e "descricao".
-    // Valide os quatro primeiros campos e use "mensagem" para avisar se algum estiver vazio.
-    // Crie o objeto com os cinco campos e adicione-o ao array com push().
-    // Chame mostrarObjetos() e limpe os campos após o cadastro.
+    // 1 - PEGAR OS VALORES DOS INPUTS
+    var nome = document.getElementById("nome").value;
+    var local = document.getElementById("local").value;
+    var categoria = document.getElementById("categoria").value;
+    var data = document.getElementById("data").value;
+    var descricao = document.getElementById("descricao").value;
+
+    // ---------------
+    if (nome === "" || local === "" || categoria === "" || data === "") {
+        alert("o cavalo, preenche os bagulho");
+        return;
+    }
+    // ---------------
+
+    // 2 - CRIAR UM NOVO OBJETO COM OS VALORES CAPTURADOS
+    var novoObjeto = {
+        nome: nome,
+        local: local,
+        categoria: categoria,
+        data: data,
+        descricao: descricao
+    }
+
+    // 3 - JOGAR O NOVO OBJETO PARA DENTRO DA LISTAAAAAAAAAAAAAAAAAAAA
+    objetos.push(novoObjeto);
+
+    // 4 - ATUALIZAR A NOSSA TELA 
+    mostrarObjetos();
+
+
+    // 5 - LIMPA OS INPUTS
+    document.getElementById("nome").value = "";
+    document.getElementById("data").value = "";
+    document.getElementById("categoria").value = "";
+    document.getElementById("descricao").value = "";
+    document.getElementById("local").value = "";
 }
 
 mostrarObjetos();
